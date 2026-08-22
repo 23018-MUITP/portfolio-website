@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Arnav Adhlakha — Portfolio</title>
+<meta name="description" content="Arnav Adhlakha — Founder's Office, Category Management & Business Operations, presented as an interactive desktop." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#08080a; --surface:#131318; --surface-2:#1b1b22; --line:#2b2b34;
+    --text:#ededf0; --muted:#8d8d99; --amber:#f5a623; --amber-dim:#7a5716;
+    --teal:#2dd4bf; --red:#ff5f57; --yellow:#febc2e; --green:#28c840;
+    --mono:'JetBrains Mono', ui-monospace, monospace; --disp:'Space Grotesk', sans-serif; --body:'Inter', sans-serif;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  @media (prefers-reduced-motion: reduce){ *{animation-duration:.01ms !important; transition-duration:.01ms !important;} }
+  html,body{height:100%; overscroll-behavior:none;}
+  body{
+    background:var(--bg); color:var(--text); font-family:var(--body);
+    -webkit-font-smoothing:antialiased; overflow:hidden;
+  }
+  a{color:inherit;} ::selection{background:var(--amber); color:#08080a;}
+  button{font-family:inherit; cursor:pointer; background:none; border:none; color:inherit;}
+
+  /* ================= BOOT ================= */
+  #boot{
+    position:fixed; inset:0; background:#000; z-index:999;
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:18px;
+    font-family:var(--mono); color:#9fe6a0; transition:opacity .5s ease;
+  }
+  #boot .logo{font-size:13px; letter-spacing:.25em; color:var(--amber); text-align:center;}
+  #boot .bar{width:240px; height:3px; background:#1a1a1a; border-radius:2px; overflow:hidden;}
+  #boot .bar-fill{height:100%; width:0%; background:var(--amber); transition:width .25s linear;}
+  #boot .line{font-size:11.5px; color:#7d7d84; min-height:16px;}
+  #boot.hide{opacity:0; pointer-events:none;}
+
+  /* ================= DESKTOP ================= */
+  #desktop{position:fixed; inset:0; overflow:hidden;}
+  #desktop::before{
+    content:""; position:absolute; inset:0;
+    background:
+      radial-gradient(ellipse 900px 500px at 12% -10%, rgba(245,166,35,0.12), transparent 60%),
+      radial-gradient(ellipse 700px 500px at 100% 10%, rgba(45,212,191,0.07), transparent 60%),
+      linear-gradient(#0c0c10, #08080a);
+  }
+  #desktop::after{
+    content:""; position:absolute; inset:0; opacity:.35;
+    background-image:linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+    background-size:38px 38px;
+  }
+
+  /* menu bar */
+  .menubar{
+    position:absolute; top:0; left:0; right:0; z-index:50;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:10px 18px; background:rgba(8,8,10,.6); backdrop-filter:blur(14px) saturate(140%);
+    border-bottom:1px solid var(--line); font-family:var(--mono); font-size:12.5px; color:var(--muted);
+  }
+  .menubar-logo{display:flex; align-items:center; gap:8px; color:var(--text); font-weight:600; letter-spacing:.02em;}
+  .menubar-logo .dot{width:7px; height:7px; border-radius:50%; background:var(--amber); box-shadow:0 0 8px var(--amber);}
+  .menubar-right{display:flex; align-items:center; gap:14px;}
+  .kbd-hint{display:flex; align-items:center; gap:6px; border:1px solid var(--line); border-radius:6px; padding:3px 8px; transition:border-color .15s,color .15s;}
+  .kbd-hint:hover{border-color:var(--amber); color:var(--text);}
+  .kbd-hint kbd{font-family:var(--mono); font-size:11px; background:var(--surface-2); border:1px solid var(--line); border-radius:3px; padding:1px 5px;}
+  #clock{color:var(--text); min-width:60px; text-align:right;}
+
+  /* hero content painted directly on desktop */
+  #home{
+    position:absolute; inset:0; padding:110px 8vw 130px; overflow-y:auto;
+    display:flex; align-items:center;
+  }
+  .hero-row{display:flex; align-items:center; justify-content:space-between; gap:64px; width:100%; max-width:1180px;}
+  #home .inner{max-width:600px; flex-shrink:0;}
+  .home-visual{width:360px; height:360px; flex-shrink:0; position:relative;}
+  .home-visual svg{overflow:visible;}
+  .ring{fill:none; stroke:var(--line); stroke-width:1;}
+  .link{stroke:var(--amber-dim); stroke-width:1.2; stroke-dasharray:3 6; animation:dashflow 7s linear infinite;}
+  @keyframes dashflow{ to{ stroke-dashoffset:-90; } }
+  .pulse{fill:none; stroke:var(--amber); stroke-width:1.4; opacity:.55; transform-box:fill-box; transform-origin:center; animation:pulseRing 2.6s ease-out infinite;}
+  @keyframes pulseRing{ 0%{transform:scale(1); opacity:.55;} 100%{transform:scale(1.35); opacity:0;} }
+  .avatar-ring{fill:var(--surface-2); stroke:var(--amber); stroke-width:2;}
+  .avatar-wrap{
+    width:116px; height:116px; border-radius:50%; overflow:hidden;
+    background:var(--amber); display:flex; align-items:center; justify-content:center;
+    box-shadow:0 0 0 3px rgba(245,166,35,.3), 0 0 26px rgba(245,166,35,.4);
+  }
+  .avatar-wrap img{width:100%; height:100%; object-fit:cover; display:block;}
+  .avatar-fallback{
+    display:none; width:100%; height:100%; align-items:center; justify-content:center;
+    font-family:var(--mono); font-weight:700; font-size:32px; color:#08080a;
+  }
+  .node circle{fill:var(--surface-2); stroke:var(--teal); stroke-width:1.3;}
+  .node text{fill:var(--text); font-family:var(--mono); font-size:10px; font-weight:600;}
+  .visual-tagline{
+    position:absolute; left:50%; bottom:-38px; transform:translateX(-50%);
+    font-family:var(--mono); font-size:11.5px; color:var(--teal); white-space:nowrap;
+  }
+  @media (max-width:1000px){ .home-visual{display:none;} .hero-row{justify-content:flex-start;} }
+  .eyebrow{font-family:var(--mono); font-size:12px; color:var(--amber); letter-spacing:.14em; text-transform:uppercase; margin-bottom:16px; display:flex; align-items:center; gap:8px;}
+  .eyebrow::before{content:"●"; font-size:8px; animation:blink 2s infinite;}
+  @keyframes blink{0%,100%{opacity:1;}50%{opacity:.25;}}
+  #home h1{font-family:var(--disp); font-weight:700; font-size:clamp(1.9rem,5vw,3.3rem); line-height:1.06; letter-spacing:-.01em; margin-bottom:16px;}
+  #home h1 .accent{color:var(--amber);}
+  #home p.lede{font-size:15.5px; color:var(--muted); max-width:560px; margin-bottom:26px;}
+  .hero-actions{display:flex; gap:12px; flex-wrap:wrap; margin-bottom:30px;}
+  .btn{font-family:var(--mono); font-size:12.5px; font-weight:500; padding:10px 16px; border-radius:7px; border:1px solid var(--line); display:inline-flex; align-items:center; gap:8px; transition:all .15s;}
+  .btn-primary{background:var(--amber); color:#08080a; border-color:var(--amber);}
+  .btn-primary:hover{background:#ffb949; transform:translateY(-1px);}
+  .btn-ghost:hover{border-color:var(--amber); color:var(--amber);}
+  .stat-row{display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:1px; background:var(--line); border:1px solid var(--line); border-radius:8px; overflow:hidden; max-width:560px;}
+  .stat{background:rgba(19,19,24,.7); backdrop-filter:blur(6px); padding:14px 16px;}
+  .stat .v{font-family:var(--mono); font-size:18px; color:var(--amber); font-weight:600;}
+  .stat .k{font-size:11px; color:var(--muted); margin-top:4px; text-transform:uppercase; letter-spacing:.04em;}
+
+  /* ================= DOCK ================= */
+  .dock-wrap{position:absolute; left:0; right:0; bottom:16px; z-index:80; display:flex; justify-content:center; pointer-events:none;}
+  .dock{
+    pointer-events:auto; display:flex; align-items:flex-end; gap:18px;
+    background:rgba(19,19,24,.65); backdrop-filter:blur(18px) saturate(150%);
+    border:1px solid var(--line); border-radius:18px; padding:9px 18px;
+    box-shadow:0 12px 30px rgba(0,0,0,.4);
+  }
+  .dock-item{
+    position:relative; display:flex; flex-direction:column; align-items:center; gap:5px;
+    padding:6px 9px; border-radius:11px; transition:background .15s, transform .12s;
+  }
+  .dock-item:hover{background:rgba(255,255,255,.06); transform:translateY(-4px);}
+  .dock-item .ic{
+    width:34px; height:34px; border-radius:9px; display:flex; align-items:center; justify-content:center;
+    background:var(--surface-2); border:1px solid var(--line); font-family:var(--mono); font-size:14px; color:var(--amber);
+  }
+  .dock-item .lbl{font-family:var(--mono); font-size:9px; color:var(--muted); white-space:nowrap;}
+  .dock-item .run{width:4px; height:4px; border-radius:50%; background:var(--teal); position:absolute; bottom:-2px;}
+  .dock-item .run.hide{display:none;}
+
+  /* ================= WINDOWS ================= */
+  .os-window{
+    position:absolute; top:110px; left:calc(50% - 260px);
+    width:520px; max-width:92vw; min-width:280px; height:460px; max-height:78vh; min-height:200px;
+    background:var(--surface); border:1px solid var(--line); border-radius:11px;
+    box-shadow:0 24px 60px rgba(0,0,0,.55); display:flex; flex-direction:column; overflow:hidden; z-index:100;
+  }
+  .os-window.maximized{ top:56px; left:2vw; width:96vw; height:calc(100vh - 130px); }
+  .titlebar{
+    display:flex; align-items:center; gap:10px; padding:9px 12px; background:var(--surface-2);
+    border-bottom:1px solid var(--line); cursor:grab; user-select:none; touch-action:none;
+  }
+  .titlebar:active{cursor:grabbing;}
+  .traffic{display:flex; gap:6px;}
+  .traffic button{width:11px; height:11px; border-radius:50%; padding:0; display:flex; align-items:center; justify-content:center; font-size:7px; color:transparent;}
+  .traffic .r{background:var(--red);} .traffic .y{background:var(--yellow);} .traffic .g{background:var(--green);}
+  .traffic button:hover{color:rgba(0,0,0,.55);}
+  .titlebar-name{font-family:var(--mono); font-size:11.5px; color:var(--muted); margin-left:2px;}
+  .window-body{padding:22px 24px; overflow-y:auto; flex:1;}
+  @media (max-width:600px){ .window-body{padding:18px 16px;} }
+  .resize-handle{position:absolute; right:2px; bottom:2px; width:16px; height:16px; cursor:nwse-resize; opacity:.4;}
+  .resize-handle::before{content:""; position:absolute; right:3px; bottom:3px; width:8px; height:8px; border-right:2px solid var(--muted); border-bottom:2px solid var(--muted);}
+
+  .sec-head{display:flex; align-items:baseline; justify-content:space-between; margin-bottom:18px; gap:12px; flex-wrap:wrap;}
+  .sec-head h2{font-family:var(--disp); font-size:1.3rem; font-weight:600;}
+  .sec-head .idx{font-family:var(--mono); font-size:11px; color:var(--muted);}
+  .about-grid{display:grid; grid-template-columns:1fr; gap:20px;}
+  .about-grid p{color:var(--muted); margin-bottom:12px; font-size:14px;}
+  .about-grid strong{color:var(--text); font-weight:600;}
+  .block-label{font-family:var(--mono); font-size:10.5px; text-transform:uppercase; letter-spacing:.1em; color:var(--muted); margin-bottom:10px;}
+  .tag-cloud{display:flex; flex-wrap:wrap; gap:7px;}
+  .tag{font-family:var(--mono); font-size:11px; color:var(--teal); border:1px solid rgba(45,212,191,.3); background:rgba(45,212,191,.06); padding:4px 9px; border-radius:20px;}
+  .tag.learning{color:var(--amber); border-color:var(--amber-dim); background:rgba(245,166,35,.06);}
+  .job{padding:16px 0; border-top:1px solid var(--line);}
+  .job:first-of-type{border-top:none; padding-top:0;}
+  .job-meta{font-family:var(--mono); font-size:11.5px; color:var(--muted); margin-bottom:6px;}
+  .job-meta .co{color:var(--text); font-weight:600; font-size:13.5px; font-family:var(--body); margin-right:8px;}
+  .job-role{font-weight:600; font-size:14.5px; margin-bottom:8px;}
+  .job ul{list-style:none; display:flex; flex-direction:column; gap:6px;}
+  .job li{position:relative; padding-left:16px; color:var(--muted); font-size:13.3px;}
+  .job li::before{content:"›"; position:absolute; left:0; color:var(--amber); font-family:var(--mono);}
+  .proj-grid{display:grid; grid-template-columns:1fr; gap:12px;}
+  .proj-card{border:1px solid var(--line); border-radius:9px; padding:16px; background:var(--surface-2); transition:border-color .15s;}
+  .proj-card:hover{border-color:var(--amber-dim);}
+  .proj-card .ph{display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:8px;}
+  .proj-card h3{font-family:var(--disp); font-size:15px; font-weight:600;}
+  .proj-card .yr{font-family:var(--mono); font-size:10.5px; color:var(--amber); border:1px solid var(--amber-dim); padding:2px 7px; border-radius:20px; white-space:nowrap;}
+  .proj-card .role{font-family:var(--mono); font-size:11px; color:var(--muted); margin-bottom:8px; display:block;}
+  .proj-card p{font-size:13px; color:var(--muted);}
+  .edu-item{display:flex; gap:14px; padding:13px 0; border-top:1px solid var(--line);}
+  .edu-item:first-child{border-top:none; padding-top:0;}
+  .edu-item .yr{font-family:var(--mono); font-size:11.5px; color:var(--amber); width:80px; flex-shrink:0;}
+  .edu-item h3{font-weight:600; font-size:14px; margin-bottom:3px;}
+  .edu-item p{color:var(--muted); font-size:12.8px;}
+  .por-item{display:flex; gap:10px; align-items:flex-start; margin-bottom:12px;}
+  .por-item .ic{color:var(--amber); font-family:var(--mono); font-size:12px; margin-top:2px;}
+  .por-item h4{font-size:13.5px; font-weight:600; margin-bottom:2px;}
+  .por-item p{color:var(--muted); font-size:12.8px;}
+  .contact-links{display:flex; flex-direction:column; gap:1px;}
+  .contact-links a{display:flex; justify-content:space-between; align-items:center; padding:12px 4px; border-bottom:1px solid var(--line); font-size:13.5px;}
+  .contact-links a .l{color:var(--muted); font-family:var(--mono); font-size:11.5px;}
+  .contact-links a:hover{color:var(--amber);} .contact-links a:hover .l{color:var(--amber);}
+
+  /* ================= TOAST ================= */
+  #toast{
+    position:fixed; bottom:88px; right:20px; z-index:300;
+    background:var(--surface); border:1px solid var(--line); border-radius:10px;
+    padding:12px 16px; max-width:280px; box-shadow:0 12px 30px rgba(0,0,0,.4);
+    display:flex; gap:10px; align-items:flex-start;
+    transform:translateY(12px); opacity:0; transition:all .35s ease; pointer-events:none;
+  }
+  #toast.show{transform:translateY(0); opacity:1; pointer-events:auto;}
+  #toast .dot{width:8px; height:8px; border-radius:50%; background:var(--amber); margin-top:4px; flex-shrink:0;}
+  #toast strong{font-size:12.5px; display:block; margin-bottom:2px;}
+  #toast p{font-size:11.5px; color:var(--muted);}
+
+  /* ================= COMMAND PALETTE ================= */
+  .palette-overlay{position:fixed; inset:0; background:rgba(4,4,6,.7); backdrop-filter:blur(4px); display:none; align-items:flex-start; justify-content:center; padding-top:12vh; z-index:400;}
+  .palette-overlay.open{display:flex;}
+  .palette{width:min(520px,90vw); background:var(--surface); border:1px solid var(--line); border-radius:12px; box-shadow:0 20px 60px rgba(0,0,0,.5); overflow:hidden;}
+  .palette input{width:100%; background:transparent; border:none; outline:none; padding:15px 16px; color:var(--text); font-family:var(--mono); font-size:13.5px; border-bottom:1px solid var(--line);}
+  .palette-results{max-height:300px; overflow-y:auto;}
+  .palette-item{display:flex; justify-content:space-between; padding:11px 16px; cursor:pointer; font-size:13px; color:var(--muted);}
+  .palette-item.sel{background:var(--surface-2); color:var(--text);}
+  .palette-item .k{font-family:var(--mono); font-size:10.5px; opacity:.5;}
+
+  @media (max-width:760px){
+    #home{padding:100px 6vw 120px;}
+    .os-window{ top:64px !important; left:3vw !important; width:94vw !important; height:calc(100vh - 150px) !important; }
+    .dock{gap:8px; padding:7px 10px;}
+    .dock-item{padding:5px 5px;}
+    .dock-item .ic{width:28px; height:28px; font-size:12px;}
+    .dock-item .lbl{font-size:8px;}
+  }
+</style>
+</head>
+<body>
+
+<div id="boot">
+  <div class="logo">ARNAV ADHLAKHA</div>
+  <div class="bar"><div class="bar-fill" id="bootBar"></div></div>
+  <div class="line" id="bootLine">loading…</div>
+</div>
+
+<div id="desktop">
+  <div class="menubar">
+    <div class="menubar-logo"><span class="dot"></span> Arnav Adhlakha</div>
+    <div class="menubar-right">
+      <div class="kbd-hint" id="paletteTrigger">Search <kbd>⌘K</kbd></div>
+      <span id="clock">--:--</span>
+    </div>
+  </div>
+
+  <div id="home">
+    <div class="hero-row">
+    <div class="inner">
+      <div class="eyebrow">Founder's Office · BizOps · Category Management</div>
+      <h1>I'm Arnav — a <span class="accent">builder</span> who turns ambiguity into systems.</h1>
+      <p class="lede">Business &amp; technology graduate from Masters' Union, based in Gurugram. I've spent the last three years inside founders' offices and category teams — turning ambiguity into SOPs, and SOPs into scale. Click an icon in the dock to open a window, or press <strong style="color:var(--text)">⌘K</strong>.</p>
+      <div class="hero-actions">
+        <button class="btn btn-primary" id="heroContactBtn">Get in touch →</button>
+        <button class="btn btn-ghost" style="border:1px solid var(--line);" id="heroExperienceBtn">View experience</button>
+      </div>
+      <div class="stat-row">
+        <div class="stat"><div class="v">₹40–50 Cr</div><div class="k">Opportunity surfaced, Wakefit</div></div>
+        <div class="stat"><div class="v">3 → 30</div><div class="k">Cafes scaled, Chaayos</div></div>
+        <div class="stat"><div class="v">2,000+</div><div class="k">Customers researched, WALLY</div></div>
+      </div>
+    </div>
+
+    <div class="home-visual" aria-hidden="true">
+      <svg viewBox="0 0 400 400" width="100%" height="100%">
+        <circle cx="200" cy="200" r="165" class="ring"/>
+        <circle cx="200" cy="200" r="115" class="ring"/>
+        <circle cx="200" cy="200" r="66" class="ring"/>
+        <line x1="200" y1="200" x2="200" y2="40" class="link"/>
+        <line x1="200" y1="200" x2="338.6" y2="120" class="link"/>
+        <line x1="200" y1="200" x2="338.6" y2="280" class="link"/>
+        <line x1="200" y1="200" x2="200" y2="360" class="link"/>
+        <line x1="200" y1="200" x2="61.4" y2="280" class="link"/>
+        <line x1="200" y1="200" x2="61.4" y2="120" class="link"/>
+        <circle cx="200" cy="200" r="62" class="pulse"/>
+        <circle cx="200" cy="200" r="58" class="avatar-ring"/>
+        <foreignObject x="142" y="142" width="116" height="116">
+          <div xmlns="http://www.w3.org/1999/xhtml" class="avatar-wrap">
+            <img src="profile.jpg" alt="Arnav Adhlakha" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <div class="avatar-fallback">AA</div>
+          </div>
+        </foreignObject>
+        <g class="node"><circle cx="200" cy="40" r="21"/><text x="200" y="44" text-anchor="middle">WF</text></g>
+        <g class="node"><circle cx="338.6" cy="120" r="21"/><text x="338.6" y="124" text-anchor="middle">CH</text></g>
+        <g class="node"><circle cx="338.6" cy="280" r="21"/><text x="338.6" y="284" text-anchor="middle">WL</text></g>
+        <g class="node"><circle cx="200" cy="360" r="21"/><text x="200" y="364" text-anchor="middle">OPS</text></g>
+        <g class="node"><circle cx="61.4" cy="280" r="21"/><text x="61.4" y="284" text-anchor="middle">ED</text></g>
+        <g class="node"><circle cx="61.4" cy="120" r="21"/><text x="61.4" y="124" text-anchor="middle">BW</text></g>
+      </svg>
+      <div class="visual-tagline">Jack of all trades</div>
+    </div>
+
+    </div>
+  </div>
+
+  <div class="dock-wrap">
+    <div class="dock" id="dock"></div>
+  </div>
+</div>
+
+<div id="toast">
+  <div class="dot"></div>
+  <div><strong>Welcome</strong><p>Click a dock icon or press ⌘K to explore Arnav's profile.</p></div>
+</div>
+
+<div class="palette-overlay" id="paletteOverlay">
+  <div class="palette">
+    <input type="text" id="paletteInput" placeholder="Open an app, or search a command…" autocomplete="off" />
+    <div class="palette-results" id="paletteResults"></div>
+  </div>
+</div>
+
+<script>
+/* ================= APP DEFINITIONS ================= */
+const APPS = {
+  about: { title:'about.md', icon:'◆', label:'About', w:520, h:440, render: () => `
+    <div class="sec-head"><h2>About</h2><span class="idx">01</span></div>
+    <div class="about-grid">
+      <p>I'm drawn to the <strong>Founder's Office</strong> — the seat where strategy meets execution, where a single SOP or dataset can unlock crores in revenue. At <strong>Wakefit</strong>, that meant mapping non-conversion trends across the furniture funnel to surface a category gap worth ₹200–250 Cr. At <strong>Chaayos</strong>, it meant sitting with the COO to take reusable crockery from a 3-cafe pilot to 30, and writing the SOP that made it repeatable.</p>
+      <p>Outside internships, I've founded <strong>WALLY</strong>, a micro market-intelligence agency, and freelanced on an automation that scrapes job listings and applies to roles that fit.</p>
+      <p>Currently looking at early-stage, high-pedigree-founder startups — the kind that don't post on conventional job boards.</p>
+    </div>` },
+
+  experience: { title:'experience.log', icon:'▤', label:'Experience', w:580, h:520, render: () => `
+    <div class="sec-head"><h2>Work Experience</h2><span class="idx">02</span></div>
+    <div class="job"><div class="job-meta"><span class="co">Wakefit</span>Jun '25 – Sep '25 · Bangalore</div>
+      <div class="job-role">Category Intern</div>
+      <ul>
+        <li>Worked with the Founder and Category Heads to drive new category introduction initiatives across Wakefit's furniture category — sofas, dining, beds.</li>
+        <li>Mapped non-conversion trends across product funnels, surfacing a category gap unlocking a ₹40–50 Cr revenue opportunity (potential ₹200–250 Cr).</li>
+        <li>Scraped and structured customer datasets across 3 furniture categories to optimise assortment decisions.</li>
+      </ul></div>
+    <div class="job"><div class="job-meta"><span class="co">Chaayos</span>Jun '24 – Aug '24 · Delhi</div>
+      <div class="job-role">Founder's Office — Operations Intern</div>
+      <ul>
+        <li>Worked directly with the COO to launch reusable crockery across Chaayos cafes, scaling the pilot from 3 to 30 cafes.</li>
+        <li>Designed the SOP for crockery handling and built a staff training video that cut operational complaints by 20%.</li>
+        <li>Ran BCX observations across 10 cafes, identifying non-standardized training as the key execution gap.</li>
+      </ul></div>
+    <div class="job"><div class="job-meta"><span class="co">The Emissary</span>Apr '22 – May '22 · Gurugram</div>
+      <div class="job-role">Management Intern</div>
+      <ul>
+        <li>Drove outreach to 10 schools, securing partnerships and community engagement.</li>
+        <li>Onboarded 200+ students end-to-end across startup programs.</li>
+        <li>Coordinated stakeholder invitations for politicians at the opening ceremony.</li>
+      </ul></div>` },
+
+  ventures: { title:'ventures/', icon:'✦', label:'Ventures', w:580, h:520, render: () => `
+    <div class="sec-head"><h2>Ventures &amp; Live Projects</h2><span class="idx">03</span></div>
+    <div class="proj-grid">
+      <div class="proj-card"><div class="ph"><h3>WALLY</h3><span class="yr">2025</span></div><span class="role">Founder</span>
+        <p>Micro market-intelligence agency uncovering blind spots for brands. Talked to 2,000+ customers for research, and built a research-driven framework to surface hidden challenges. Secured Wakefit as first client.</p></div>
+      <div class="proj-card"><div class="ph"><h3>LinkedIn Outreach Automation</h3><span class="yr">2026</span></div><span class="role">Freelance Build</span>
+        <p>Automation that scrapes job listings and matches resume, LinkedIn profile, and preferences to filter and apply at scale. Landed interviews from 2–3 startups in the first cycle.</p></div>
+      <div class="proj-card"><div class="ph"><h3>BRACES</h3><span class="yr">2024</span></div><span class="role">Founding Member &amp; Ops Head</span>
+        <p>Luxury streetwear reimagined through bold visual storytelling. Scaled product development, vendor selection, and pre-launch execution across SKUs.</p></div>
+      <div class="proj-card"><div class="ph"><h3>KALAMKAAR</h3><span class="yr">2023</span></div><span class="role">Market Research Lead</span>
+        <p>Led a team of 6 identifying a market gap for hip-hop culture in India; built targeted market-penetration strategies.</p></div>
+    </div>` },
+
+  education: { title:'education.sys', icon:'▣', label:'Education', w:460, h:340, render: () => `
+    <div class="sec-head"><h2>Education</h2><span class="idx">04</span></div>
+    <div class="edu-item"><div class="yr">2023–27</div><div><h3>Masters' Union, Gurugram</h3><p>Undergraduate Programme in Technology &amp; Business Management</p></div></div>
+    <div class="edu-item"><div class="yr">2021–23</div><div><h3>MM Public School, Delhi</h3><p>AIR 1200, JEE Mains Paper-2</p></div></div>` },
+
+  beyond: { title:'beyond_work', icon:'✺', label:'Beyond', w:520, h:460, render: () => `
+    <div class="sec-head"><h2>Beyond Work</h2><span class="idx">05</span></div>
+    <div class="block-label">Positions of Responsibility</div>
+    <div class="por-item"><span class="ic">▸</span><div><h4>House Vice-Captain, Mayo College Ajmer</h4><p>Led the house to its first Sports Cup win in 15 years; ran school-wide logistics as "Wonder-Boy."</p></div></div>
+    <div class="por-item"><span class="ic">▸</span><div><h4>District Executive, NRI Cell — BJP</h4><p>Led a team in Panipat resolving local problems, as the youngest member on the team.</p></div></div>
+    <div class="block-label" style="margin-top:18px;">Extracurriculars</div>
+    <div class="por-item"><span class="ic">#</span><p>Ranked 103rd internationally, World Scholar's Cup junior debates, among 1,500+ participants.</p></div>
+    <div class="por-item"><span class="ic">#</span><p>8th position, IIM Indore PI Quiz — youngest participant among 300+ schools.</p></div>
+    <div class="por-item"><span class="ic">#</span><p>State &amp; District level in Football, Hockey, Badminton, and Equestrian.</p></div>
+    <div class="block-label" style="margin-top:18px;">Personal</div>
+    <p style="color:var(--muted); font-size:13px; margin-bottom:10px;">A self-proclaimed jack of all trades — equal parts operator, sportsman, and builder.</p>
+    <div class="tag-cloud">
+      <span class="tag">Avid Horse Rider</span>
+      <span class="tag">Football</span>
+      <span class="tag">Badminton</span>
+      <span class="tag">Otaku</span>
+      <span class="tag">Sketching</span>
+      <span class="tag">Building Things</span>
+      <span class="tag">Cooking</span>
+      <span class="tag">Venture Ideas Vault 🔒</span>
+    </div>
+    <p style="color:var(--muted); font-size:12.5px; margin-top:10px;">That last one's a running, semi-secret list of venture ideas I keep adding to — some of them might actually get built one day.</p>` },
+
+  skills: { title:'skills.json', icon:'✶', label:'Skills', w:500, h:420, render: () => `
+    <div class="sec-head"><h2>Skills</h2><span class="idx">06</span></div>
+    <div class="about-grid">
+      <div>
+        <div class="block-label">Skills I Have</div>
+        <div class="tag-cloud">
+          <span class="tag">Category Management</span><span class="tag">Business Operations</span>
+          <span class="tag">Market Research</span><span class="tag">SOP Design</span>
+          <span class="tag">Data Analysis</span><span class="tag">Stakeholder Mgmt</span>
+          <span class="tag">Vendor &amp; Ops</span><span class="tag">Automation</span>
+          <span class="tag">Web Development</span>
+        </div>
+      </div>
+      <div>
+        <div class="block-label">Currently Learning</div>
+        <div class="tag-cloud">
+          <span class="tag learning">Forward Deployed Engineering (FDE)</span>
+          <span class="tag learning">Financial Modeling</span>
+          <span class="tag learning">Growth &amp; Product Analytics</span>
+          <span class="tag learning">Crypto &amp; Web3 Fundamentals</span>
+        </div>
+      </div>
+    </div>` },
+
+  contact: { title:'contact.sh', icon:'▶', label:'Contact', w:460, h:380, render: () => `
+    <div class="sec-head"><h2>Contact</h2><span class="idx">07</span></div>
+    <p style="color:var(--muted); font-size:13.5px; margin-bottom:16px;">Open to Founder's Office, BizOps &amp; Strategy, and Program/Product roles at early-stage startups.</p>
+    <div class="contact-links">
+      <a href="tel:+918396915279"><span>Phone</span><span class="l">+91 83969 15279 ↗</span></a>
+      <a href="mailto:youremail@example.com"><span>Email</span><span class="l">youremail@example.com ↗</span></a>
+      <a href="#" target="_blank" rel="noopener"><span>LinkedIn</span><span class="l">linkedin.com/in/your-handle ↗</span></a>
+      <a href="Arnav_Adhlakha_Resume_CV.pdf" download><span>Resume</span><span class="l">Download PDF ↗</span></a>
+    </div>` },
+};
+const APP_ORDER = ['about','experience','ventures','education','beyond','skills','contact'];
+
+/* ================= WINDOW MANAGER ================= */
+const state = {}; // id -> {el,minimized,maximized}
+let zTop = 100;
+const desktop = document.getElementById('desktop');
+const isMobile = () => window.matchMedia('(max-width:760px)').matches;
+
+function buildWindow(id){
+  const app = APPS[id];
+  const el = document.createElement('div');
+  el.className = 'os-window';
+  el.style.width = app.w+'px'; el.style.height = app.h+'px';
+  const openCount = Object.keys(state).length;
+  el.style.left = `calc(50% - ${app.w/2 - openCount*22}px)`;
+  el.style.top = (96 + openCount*22)+'px';
+  el.innerHTML = `
+    <div class="titlebar" data-drag="${id}">
+      <div class="traffic">
+        <button class="r" data-act="close" title="Close">×</button>
+        <button class="y" data-act="min" title="Minimize">–</button>
+        <button class="g" data-act="max" title="Maximize">+</button>
+      </div>
+      <span class="titlebar-name">~/${app.title}</span>
+    </div>
+    <div class="window-body">${app.render()}</div>
+    <div class="resize-handle"></div>`;
+  desktop.appendChild(el);
+
+  el.querySelector('[data-act="close"]').addEventListener('click', (e)=>{e.stopPropagation(); closeApp(id);});
+  el.querySelector('[data-act="min"]').addEventListener('click', (e)=>{e.stopPropagation(); minimizeApp(id);});
+  el.querySelector('[data-act="max"]').addEventListener('click', (e)=>{e.stopPropagation(); toggleMax(id);});
+  el.addEventListener('pointerdown', ()=>bringToFront(id));
+  makeDraggable(el, el.querySelector('.titlebar'));
+  makeResizable(el, el.querySelector('.resize-handle'));
+  return el;
+}
+
+function openApp(id){
+  if(!APPS[id]) return;
+  if(!state[id]){
+    const el = buildWindow(id);
+    state[id] = {el, minimized:false, maximized:isMobile()};
+    if(isMobile()) el.classList.add('maximized');
+  } else if(state[id].minimized){
+    state[id].minimized = false;
+    state[id].el.style.display = 'flex';
+  }
+  bringToFront(id);
+  renderDock();
+}
+function closeApp(id){
+  if(!state[id]) return;
+  state[id].el.remove();
+  delete state[id];
+  renderDock();
+}
+function minimizeApp(id){
+  if(!state[id]) return;
+  state[id].minimized = true;
+  state[id].el.style.display = 'none';
+  renderDock();
+}
+function toggleMax(id){
+  if(!state[id]) return;
+  state[id].maximized = !state[id].maximized;
+  state[id].el.classList.toggle('maximized', state[id].maximized);
+}
+function bringToFront(id){
+  if(!state[id]) return;
+  zTop += 1;
+  state[id].el.style.zIndex = zTop;
+}
+
+function makeDraggable(win, handle){
+  let sx,sy,ox,oy,dragging=false;
+  handle.addEventListener('pointerdown', (e)=>{
+    if(e.target.closest('button')) return;
+    if(win.classList.contains('maximized') || isMobile()) return;
+    dragging = true; handle.setPointerCapture(e.pointerId);
+    const r = win.getBoundingClientRect();
+    sx = e.clientX; sy = e.clientY; ox = r.left; oy = r.top;
+  });
+  handle.addEventListener('pointermove', (e)=>{
+    if(!dragging) return;
+    const nx = Math.max(0, ox + (e.clientX - sx));
+    const ny = Math.max(48, oy + (e.clientY - sy));
+    win.style.left = nx+'px'; win.style.top = ny+'px';
+  });
+  handle.addEventListener('pointerup', (e)=>{ dragging=false; try{handle.releasePointerCapture(e.pointerId);}catch(err){} });
+}
+function makeResizable(win, handle){
+  let sx,sy,sw,sh,resizing=false;
+  handle.addEventListener('pointerdown', (e)=>{
+    if(win.classList.contains('maximized') || isMobile()) return;
+    resizing = true; handle.setPointerCapture(e.pointerId); e.stopPropagation();
+    const r = win.getBoundingClientRect(); sx=e.clientX; sy=e.clientY; sw=r.width; sh=r.height;
+  });
+  handle.addEventListener('pointermove', (e)=>{
+    if(!resizing) return;
+    win.style.width = Math.max(280, sw + (e.clientX-sx))+'px';
+    win.style.height = Math.max(200, sh + (e.clientY-sy))+'px';
+  });
+  handle.addEventListener('pointerup', (e)=>{ resizing=false; try{handle.releasePointerCapture(e.pointerId);}catch(err){} });
+}
+
+/* ================= DOCK ================= */
+const dockEl = document.getElementById('dock');
+function renderDock(){
+  dockEl.innerHTML = APP_ORDER.map(id=>{
+    const app = APPS[id];
+    const running = !!state[id];
+    return `<button class="dock-item" data-id="${id}" title="${app.label}">
+      <div class="ic">${app.icon}</div>
+      <div class="lbl">${app.label}</div>
+      <div class="run ${running ? '' : 'hide'}"></div>
+    </button>`;
+  }).join('');
+  dockEl.querySelectorAll('.dock-item').forEach(btn=>{
+    btn.addEventListener('click', ()=>openApp(btn.dataset.id));
+  });
+}
+renderDock();
+
+/* ================= HERO BUTTONS ================= */
+document.getElementById('heroContactBtn').addEventListener('click', ()=>openApp('contact'));
+document.getElementById('heroExperienceBtn').addEventListener('click', ()=>openApp('experience'));
+
+/* ================= CLOCK (live) ================= */
+function tick(){ document.getElementById('clock').textContent = new Date().toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'}); }
+tick(); setInterval(tick, 1000);
+
+/* ================= BOOT SEQUENCE ================= */
+const bootLines = ['loading profile …','indexing experience.log …','preparing desktop …'];
+let bp = 0;
+const bootBar = document.getElementById('bootBar');
+const bootLine = document.getElementById('bootLine');
+const bootTimer = setInterval(()=>{
+  bp += 1;
+  bootBar.style.width = Math.min(100, bp*8)+'%';
+  bootLine.textContent = bootLines[Math.floor(bp/4) % bootLines.length];
+  if(bp >= 12){
+    clearInterval(bootTimer);
+    document.getElementById('boot').classList.add('hide');
+    setTimeout(()=>{ document.getElementById('boot').remove(); showToast(); }, 500);
+  }
+}, 90);
+
+function showToast(){
+  const t = document.getElementById('toast');
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'), 5000);
+}
+
+/* ================= COMMAND PALETTE ================= */
+const paletteCommands = APP_ORDER.map(id => ({label: 'Open — '+APPS[id].label, hint:'app', run: ()=>openApp(id)}))
+  .concat([
+    {label:'Email Arnav', hint:'mailto', run: ()=>window.location.href='mailto:youremail@example.com'},
+    {label:'Call Arnav', hint:'tel', run: ()=>window.location.href='tel:+918396915279'},
+    {label:'Download Resume', hint:'pdf', run: ()=>{const a=document.createElement('a'); a.href='Arnav_Adhlakha_Resume_CV.pdf'; a.download=''; a.click();}},
+  ]);
+const overlay = document.getElementById('paletteOverlay');
+const pInput = document.getElementById('paletteInput');
+const pResults = document.getElementById('paletteResults');
+let selIdx=0, filtered=paletteCommands;
+function renderPalette(){
+  pResults.innerHTML='';
+  filtered.forEach((c,i)=>{
+    const d=document.createElement('div');
+    d.className='palette-item'+(i===selIdx?' sel':'');
+    d.innerHTML=`<span>${c.label}</span><span class="k">${c.hint}</span>`;
+    d.addEventListener('click', ()=>{c.run(); closePalette();});
+    pResults.appendChild(d);
+  });
+}
+function openPalette(){ overlay.classList.add('open'); pInput.value=''; selIdx=0; filtered=paletteCommands; renderPalette(); setTimeout(()=>pInput.focus(),30); }
+function closePalette(){ overlay.classList.remove('open'); }
+document.getElementById('paletteTrigger').addEventListener('click', openPalette);
+overlay.addEventListener('click', (e)=>{ if(e.target===overlay) closePalette(); });
+pInput.addEventListener('input', ()=>{ const q=pInput.value.toLowerCase(); filtered=paletteCommands.filter(c=>c.label.toLowerCase().includes(q)); selIdx=0; renderPalette(); });
+document.addEventListener('keydown', (e)=>{
+  const meta = e.metaKey || e.ctrlKey;
+  if(meta && e.key.toLowerCase()==='k'){ e.preventDefault(); openPalette(); return; }
+  if(e.key==='Escape'){ closePalette(); return; }
+  if(overlay.classList.contains('open')){
+    if(e.key==='ArrowDown'){ e.preventDefault(); selIdx=Math.min(selIdx+1, filtered.length-1); renderPalette(); }
+    else if(e.key==='ArrowUp'){ e.preventDefault(); selIdx=Math.max(selIdx-1,0); renderPalette(); }
+    else if(e.key==='Enter'){ if(filtered[selIdx]){ filtered[selIdx].run(); closePalette(); } }
+  }
+});
+</script>
+</body>
+</html>
